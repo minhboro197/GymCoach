@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "user";
+
+service UserService{
+  // get User id
+  rpc GetUser(UserIdRequestGrpc) returns (UserIdResponseGrpc){}
+}
+message UserIdRequestGrpc{
+  string email = 1;
+}
+
+message UserIdResponseGrpc{
+  string id = 1;
+}

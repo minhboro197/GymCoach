@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "user";
+
+service UserService{
+  // get User id
+  rpc GetUser(UserIdRequestGrpc) returns (UserIdResponseGrpc){}
+  rpc GetUserOrCreateNew(UserIdRequestGrpc) returns (CheckUserGrpc){}
+  // Login
+  rpc CheckLogin(UserEmailPassWordRequestGrpc) returns (UserEmailPassWordResponseGrpc){}
+}
+message UserIdRequestGrpc{
+  string email = 1;
+}
+
+message UserIdResponseGrpc{
+  string id = 1;
+}
+
+message CheckUserGrpc{
+  string email = 1;
+  string role = 2;
+  string result = 3;
+}
+message UserEmailPassWordRequestGrpc{
+  string email = 1;
+  string password = 2;
+}
+message UserEmailPassWordResponseGrpc{
+  string email = 1;
+  string role = 2;
+  string result = 3;
+}
