@@ -41,7 +41,7 @@ public class JwtService {
                 .setSubject(email)
                 .claim("role",role)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 30))
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 300))
                 .signWith(privateKey, SignatureAlgorithm.RS256) // 🔑 sign with private key
                 .compact();
     }

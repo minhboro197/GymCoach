@@ -48,4 +48,9 @@ public class UserController {
         Users user = userService.getUserByEmail(email);
         return user == null ? ResponseEntity.status(404).build() : ResponseEntity.ok(userMapper.toUserResponseDTO(user));
     }
+    @GetMapping("/me")
+    public ResponseEntity<UserResponseDTO> getMeInfo(@RequestHeader("X-Username") String username){
+        Users user = userService.getUserByEmail(username);
+        return user == null ? ResponseEntity.status(404).build() : ResponseEntity.ok(userMapper.toUserResponseDTO(user));
+    }
 }
