@@ -9,6 +9,7 @@ import org.example.Users;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -27,14 +28,17 @@ public class BodyMetricService {
         Users user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        BodyMetric metric = BodyMetric.builder()
-                .weightKg(request.getWeightKg())
-                .heightCm(request.getHeightCm())
-                .bodyFatPercentage(request.getBodyFatPercentage())
-                .muscleMassKg(request.getMuscleMassKg())
-                .recordedAt(LocalDateTime.now())
-                .user(user)
-                .build();
+        LocalDate today = LocalDate.now();
+        BodyMetric metric = metricRepository.findByUserIdAndRecordedAt(user.getId(), today)
+                .orElseGet(() -> BodyMetric.builder()
+                        .user(user)
+                        .recordedAt(today)
+                        .build());
+
+        metric.setWeightKg(request.getWeightKg());
+        metric.setHeightCm(request.getHeightCm());
+        metric.setBodyFatPercentage(request.getBodyFatPercentage());
+        metric.setMuscleMassKg(request.getMuscleMassKg());
 
         return metricRepository.save(metric);
     }
@@ -48,5 +52,11 @@ public class BodyMetricService {
         Users user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
         return metricRepository.findByUserIdOrderByRecordedAtDesc(user.getId());
+    }
+
+    public List<BodyMetric> getUserHistoryBetweenDate(String email, LocalDate startTime, LocalDate endTime){
+        Users user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        return metricRepository.findByUserIdAndRecordedAtBetween(user.getId(), startTime,endTime);
     }
 }

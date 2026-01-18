@@ -33,6 +33,7 @@ public class SecurityConfig {
                         .pathMatchers("/auth/signin").permitAll()
                         .pathMatchers("/assignment/**").permitAll()
                         .pathMatchers("/workout/**").permitAll()
+                        .pathMatchers("/bodymetrics/**").permitAll()
                         .anyExchange().authenticated()
                 )
                 .oauth2Login(Customizer.withDefaults());

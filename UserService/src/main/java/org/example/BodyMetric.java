@@ -1,11 +1,13 @@
 package org.example;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -25,10 +27,11 @@ public class BodyMetric {
     private Double muscleMassKg;
 
     @Column(nullable = false)
-    private LocalDateTime recordedAt;
+    private LocalDate recordedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
+    @JsonIgnore
     private Users user;
 
     // Logic Layer: Automatic BMI calculation
