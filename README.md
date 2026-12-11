@@ -25,7 +25,7 @@ PROJECT LINKS & DEMO ACCOUNTS
 <img width="911" height="375" alt="gymcoach-relationships" src="https://github.com/user-attachments/assets/9cbc180c-ad1f-4766-a3e2-3c87743c0af5" />
 Figure 1: PostgreSQL relationship
 
-<img width="1812" height="742" alt="gymcoach-relationships-2 png" src="https://github.com/user-attachments/assets/785f8f8b-a43c-4405-b3ec-1e86e24984fb" />
+<img width="911" height="375" alt="gymcoach-relationships-2 png" src="https://github.com/user-attachments/assets/785f8f8b-a43c-4405-b3ec-1e86e24984fb" />
 
 Figure 2: PostgreSQL relationship
 
