@@ -27,7 +27,7 @@ Figure 1: PostgreSQL relationship
 
 <img width="911" height="375" alt="gymcoach-relationships-2 png" src="https://github.com/user-attachments/assets/785f8f8b-a43c-4405-b3ec-1e86e24984fb" />
 
-Figure 2: PostgreSQL relationship
+Figure 2: Mongodb relationship
 
 <img width="410" height="431" alt="gymcoach-aws" src="https://github.com/user-attachments/assets/3d1e0d9f-ce6b-48a2-94f6-2db86fb1523c" />
 
